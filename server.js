@@ -9,7 +9,7 @@ const path = require("path");
 const app = express();
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server, path: "/ws" });
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || process.env.SERVER_PORT || 3000);
 const ADMIN_SETUP_KEY = process.env.ADMIN_SETUP_KEY || "";
 const DB_FILE = path.join(process.env.VICECORD_DATA_DIR || __dirname, "data.json");
 
