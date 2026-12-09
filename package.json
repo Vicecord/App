@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "Vicecord chat, groups, friends and WebRTC voice app",
-  "main": "server.js",
+  "main": "electron.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "desktop": "electron .",
+    "build": "electron-builder --win"
   },
   "engines": {
     "node": ">=20"
@@ -15,5 +17,19 @@
     "dotenv": "^18.0.10",
     "express": "^4.21.2",
     "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.vicecord.app",
+    "productName": "Vicecord",
+    "win": {
+      "target": "nsis"
+    },
+    "directories": {
+      "output": "dist"
+    }
   }
 }

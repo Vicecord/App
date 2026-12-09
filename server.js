@@ -11,7 +11,7 @@ const server = http.createServer(app);
 const wss = new WebSocket.Server({ server, path: "/ws" });
 const PORT = Number(process.env.PORT || 3000);
 const ADMIN_SETUP_KEY = process.env.ADMIN_SETUP_KEY || "";
-const DB_FILE = path.join(__dirname, "data.json");
+const DB_FILE = path.join(process.env.VICECORD_DATA_DIR || __dirname, "data.json");
 
 const freshDB = () => ({ users: [], sessions: [], friends: [], groups: [], messages: [], bans: [] });
 let db = freshDB();
@@ -229,4 +229,5 @@ wss.on("connection",(ws,req)=>{
   });
 });
 server.listen(PORT,()=>console.log(`Vicecord running at http://localhost:${PORT}`));
+
 
