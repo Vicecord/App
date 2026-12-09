@@ -1,0 +1,10 @@
+﻿.env
+.env.*
+!.env.example
+data.json
+node_modules/
+*.bak*
+*.backup
+npm-debug.log*
+
+*.encoding-backup

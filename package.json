@@ -1,0 +1,19 @@
+{
+  "name": "vicecord",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vicecord chat, groups, friends and WebRTC voice app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}
