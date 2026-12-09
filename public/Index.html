@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vicecord</title>
+<style>
+:root{--bg:#07140c;--panel:#0d2115;--panel2:#12301d;--panel3:#194329;--text:#f0f8e9;--muted:#a7bd9e;--accent:#a3e635;--gold:#eab308;--line:#285237;--banner:linear-gradient(120deg,#14532d,#ca8a04)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Segoe UI,sans-serif;height:100vh;overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0}input,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;outline:none}input:focus,textarea:focus{border-color:var(--accent)}#auth{height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#285237 0,transparent 55%)}.authbox{width:min(420px,92vw);background:var(--panel);border:1px solid var(--line);padding:28px;border-radius:18px;box-shadow:0 20px 80px #0008}.logo{font-size:32px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--gold)}.muted{color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;margin:14px 0 6px}.btn{padding:10px 14px;border-radius:9px;background:var(--panel3)}.btn.primary{background:linear-gradient(100deg,var(--accent),var(--gold));color:#17210b;font-weight:800}.btn:disabled{opacity:.5;cursor:not-allowed}.authbox .btn{width:100%;margin-top:14px}.switch{margin-top:16px;text-align:center;color:var(--muted);font-size:13px}.link{background:none;color:var(--accent);padding:0}#app{display:grid;grid-template-columns:70px 245px 1fr 220px;height:100vh}#rail{background:#050d08;display:flex;align-items:center;flex-direction:column;padding:12px 0;gap:10px}.srv{width:46px;height:46px;border-radius:15px;background:var(--banner);display:grid;place-items:center;font-weight:900;font-size:22px}.srv.dim{background:var(--panel3)}#side{background:var(--panel);display:flex;flex-direction:column;min-height:0}#side h2{padding:17px;margin:0;border-bottom:1px solid var(--line);font-size:16px}#sideScroll{padding:8px;overflow:auto;flex:1}.sec{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px;padding:14px 8px 5px}.item{display:flex;align-items:center;gap:9px;text-align:left;width:100%;padding:8px 10px;border-radius:8px;color:var(--muted);background:transparent}.item:hover,.item.active{background:var(--panel3);color:var(--text)}.dot{width:9px;height:9px;border-radius:50%;background:#667}.dot.online{background:#4ade80}.small{font-size:12px;color:var(--muted)}#me{background:#07110a;padding:10px;display:flex;align-items:center;gap:8px}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#17210b;flex:none;background:var(--accent)}#main{display:flex;flex-direction:column;min-width:0;background:var(--panel2)}#head{padding:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-weight:800}#msgs{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:15px}.message{display:flex;gap:10px}.message p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.time{font-size:11px;color:var(--muted);margin-left:8px}#composer{padding:14px 18px;display:flex;gap:8px}#composer input{flex:1}#members{background:var(--panel);padding:10px;overflow:auto}.member{display:flex;gap:8px;align-items:center;padding:7px;color:var(--muted)}#voicebar{display:none;padding:9px;background:#123b25;border-top:1px solid #2b7847;justify-content:space-between;align-items:center}#modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:5;padding:16px}#modal.show{display:grid}.dialog{width:min(500px,95vw);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.dialog h2{margin:0 0 10px}.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1}.themegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.swatch{height:42px;border-radius:8px;border:2px solid var(--line)}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c3522;border:1px solid var(--accent);padding:10px 15px;border-radius:10px;display:none;z-index:10}.banner{height:110px;border-radius:10px;background:var(--banner);margin-bottom:12px}.adminrow{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}audio{display:none}@media(max-width:850px){#app{grid-template-columns:56px 190px 1fr}#members{display:none}}@media(max-width:560px){#app{grid-template-columns:52px 1fr}#side{display:none}#main{grid-column:2}}
+</style>
+</head>
+<body>
+<div id="auth"><div class="authbox"><div class="logo">VICE<span>CORD</span></div><p class="muted">Your own place to chat, call and hang out.</p><div id="authFields"></div><div id="authError" class="small"></div></div></div>
+<div id="app" hidden>
+  <div id="rail"><div class="srv">V</div><button class="srv dim" id="newGroup" title="Create group">+</button><button class="srv dim" id="themeOpen" title="Themes">✦</button></div>
+  <div id="side"><h2>🌴 Vicecord</h2><div id="sideScroll"></div><div id="voicebar"><span>ðŸŸ¢ Voice connected</span><button class="btn" id="leaveVoice">Leave</button></div><div id="me"></div></div>
+  <main id="main"><div id="head"><span id="channelTitle"># general</span><button class="btn" id="callBtn">Join voice</button></div><div id="msgs"></div><form id="composer"><input id="messageInput" maxlength="2000" placeholder="Message #general..." autocomplete="off"><button class="btn primary">Send</button></form></main>
+  <aside id="members"></aside>
+</div>
+<div id="modal"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+let me=null,friends=[],requests=[],groups=[],current="general",ws=null,online=new Set(),voiceRoom=null,localStream=null,pcs={},remoteAudio={},customTheme=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(url,opts={}){const r=await fetch(url,{credentials:"same-origin",headers:{"Content-Type":"application/json",...(opts.headers||{})},...opts});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Request failed");return d}
+function toast(s){const e=$("#toast");e.textContent=s;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2800)}
+function authView(mode="login"){
+  $("#auth").hidden=false;$("#app").hidden=true;
+  $("#authFields").innerHTML=`<form id="authForm"><label>Username</label><input name="username" maxlength="24" required autocomplete="username"><label>Password</label><input name="password" type="password" minlength="1" required autocomplete="${mode==="login"?"current-password":"new-password"}">${mode==="register"?'<label>Admin setup key (only for Cypherj7391)</label><input name="adminKey" type="password" autocomplete="off">':''}<button class="btn primary">${mode==="login"?"Log in":"Create account"}</button></form><div class="switch">${mode==="login"?'New here? <button class="link" id="switchAuth">Create an account</button>':'Already have an account? <button class="link" id="switchAuth">Log in</button>'}</div>`;
+  $("#authError").textContent="";
+  $("#switchAuth").onclick=()=>authView(mode==="login"?"register":"login");
+  $("#authForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await api("/api/"+mode,{method:"POST",body:JSON.stringify(Object.fromEntries(f))});await boot()}catch(err){$("#authError").textContent=err.message}};
+}
+function applyTheme(theme){const root=document.documentElement;for(const k of ["bg","panel","panel2","panel3","text","muted","accent","gold","line","banner"])root.style.setProperty("--"+k,theme[k]);localStorage.setItem("vc_theme",JSON.stringify(theme))}
+const presets=[
+{name:"Lime & Gold",bg:"#07140c",panel:"#0d2115",panel2:"#12301d",panel3:"#194329",text:"#f0f8e9",muted:"#a7bd9e",accent:"#a3e635",gold:"#eab308",line:"#285237",banner:"linear-gradient(120deg,#14532d,#ca8a04)"},
+{name:"Vice Sunset",bg:"#10021c",panel:"#1a0830",panel2:"#240a42",panel3:"#3b1760",text:"#f7eaff",muted:"#b89bd0",accent:"#ff3d81",gold:"#ffb347",line:"#51236c",banner:"linear-gradient(120deg,#31045c,#ff3d81,#ffb347)"},
+{name:"Ocean",bg:"#061321",panel:"#0b2033",panel2:"#102c46",panel3:"#174466",text:"#e6f6ff",muted:"#9dbbd0",accent:"#38bdf8",gold:"#2dd4bf",line:"#20516b",banner:"linear-gradient(120deg,#082f49,#0891b2)"}
+];
+function openThemes(){
+  modal(`<div class="dialog"><h2>Appearance & themes</h2><p class="small">Choose a preset or create your own colours and gradient.</p><div class="themegrid">${presets.map((t,i)=>`<button class="swatch" data-preset="${i}" style="background:${t.banner}"></button>`).join("")}</div><label>Theme name</label><input id="themeName" value="My custom theme"><div class="row">${["bg","panel","panel2","panel3","text","muted","accent","gold","line"].map(k=>`<label>${k}<input type="color" id="c_${k}" value="${presets[0][k]}"></label>`).join("")}</div><label>Banner gradient (CSS linear-gradient)</label><input id="gradient" value="linear-gradient(120deg,#14532d,#ca8a04)"><div class="row"><button class="btn primary" id="saveTheme">Apply custom theme</button><button class="btn" id="closeModal">Close</button></div></div>`);
+  document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{applyTheme(presets[+b.dataset.preset]);closeModal()});
+  $("#saveTheme").onclick=()=>{const t={name:$("#themeName").value,...Object.fromEntries(["bg","panel","panel2","panel3","text","muted","accent","gold","line"].map(k=>[k,$("#c_"+k).value])),banner:$("#gradient").value};if(!/^linear-gradient\([a-zA-Z0-9%,.\s#-]{1,180}\)$/.test(t.banner))return toast("Use a valid linear-gradient(...)");applyTheme(t);closeModal()};
+  $("#closeModal").onclick=closeModal;
+}
+function modal(h){$("#modal").innerHTML=h;$("#modal").classList.add("show")}
+function closeModal(){$("#modal").classList.remove("show");$("#modal").innerHTML=""}
+function avatar(name,color="#a3e635"){return `<span class="avatar" style="background:${esc(color)}">${esc((name||"?")[0].toUpperCase())}</span>`}
+function renderSide(){
+  let h='<div class="sec">TEXT CHANNELS</div>'+["general","cruise","neon"].map(c=>`<button class="item ${current===c?"active":""}" data-channel="${c}"># ${c}</button>`).join("");
+  h+='<div class="sec">GROUPS</div>'+groups.map(g=>`<button class="item ${current==="group:"+g.id?"active":""}" data-group="${g.id}">▣ ${esc(g.name)}</button>`).join("");
+  h+='<div class="sec">FRIENDS</div>'+friends.map(f=>`<button class="item ${current==="dm:"+f.username?"active":""}" data-dm="${esc(f.username)}"><span class="dot ${online.has(f.username.toLowerCase())?"online":""}"></span>${esc(f.username)}</button>`).join("");
+  h+='<div class="sec">FRIEND REQUESTS</div>'+requests.map(r=>`<button class="item" data-accept="${r.username}" data-userid="${r.id}">＋ ${esc(r.username)} · Accept</button>`).join("")+'<form id="addFriend"><input placeholder="Add friend username" maxlength="24"></form>';
+  $("#sideScroll").innerHTML=h;
+  $("#me").innerHTML=avatar(me.username,me.avatarColor)+`<div style="flex:1;min-width:0"><b>${esc(me.username)}</b><div class="small">Online</div></div><button class="btn" id="profileBtn">⚙</button><button class="btn" id="logoutBtn">↪</button>`;
+  // These buttons are created above, so attach their handlers only after creating them.
+  $("#profileBtn").onclick=openProfile;
+  $("#logoutBtn").onclick=logout;
+  $("#members").innerHTML='<div class="sec">FRIENDS</div>'+friends.map(f=>`<div class="member">${avatar(f.username,f.avatarColor)}${esc(f.username)} <span class="dot ${online.has(f.username.toLowerCase())?"online":""}"></span></div>`).join("");
+}
+async function loadMessages(){
+  const data=await api("/api/messages/"+encodeURIComponent(current));
+  $("#msgs").innerHTML=data.messages.length?data.messages.map(messageHTML).join(""):'<p class="muted">Nothing here yet. Start the conversation.</p>';
+  $("#msgs").scrollTop=$("#msgs").scrollHeight;
+  const title=current.startsWith("dm:")?"@ "+current.slice(3):current.startsWith("group:")?"▣ "+(groups.find(g=>g.id===current.slice(6))?.name||"Group"):"# "+current;
+  $("#channelTitle").textContent=title;$("#messageInput").placeholder="Message "+title+"...";$("#callBtn").textContent=voiceRoom?"Leave voice":"Join voice";
+}
+function messageHTML(m){return `<div class="message" data-message="${m.id}">${avatar(m.username,m.userId===me.id?me.avatarColor:"#a3e635")}<div><b>${esc(m.username)}</b><span class="time">${new Date(m.createdAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span><p>${esc(m.text)}</p></div></div>`}
+async function boot(){
+  const d=await api("/api/me");if(!d.user)return authView("login");me=d.user;
+  const b=await api("/api/bootstrap");friends=b.friends;requests=b.requests;groups=b.groups;
+  const saved=localStorage.getItem("vc_theme");if(saved)try{applyTheme(JSON.parse(saved))}catch{}
+  $("#auth").hidden=true;$("#app").hidden=false;renderSide();await loadMessages();connectSocket();
+}
+function connectSocket(){
+  const proto=location.protocol==="https:"?"wss:":"ws:";ws=new WebSocket(proto+"//"+location.host+"/ws");
+  ws.onmessage=async e=>{const d=JSON.parse(e.data);
+    if(d.type==="message"){if(d.message.channel===current){const empty=$("#msgs").querySelector(".muted");if(empty)empty.remove();$("#msgs").insertAdjacentHTML("beforeend",messageHTML(d.message));$("#msgs").scrollTop=$("#msgs").scrollHeight}else toast("New message in "+d.message.channel)}
+    if(d.type==="friendRequest"||d.type==="friendAccepted"||d.type==="groupCreated"){const b=await api("/api/bootstrap");friends=b.friends;requests=b.requests;groups=b.groups;renderSide()}
+    if(d.type==="presence"){online=new Set(d.users.map(u=>u.username.toLowerCase()));renderSide()}
+    if(d.type==="voicePeer")makePeer(d.userId,true);if(d.type==="voiceLeft")closePeer(d.userId);if(d.type==="signal")handleSignal(d.from,d.data);
+  };
+  ws.onclose=()=>{if(me)setTimeout(connectSocket,2500)};
+}
+$("#composer").onsubmit=async e=>{
+  e.preventDefault();const input=$("#messageInput"),text=input.value.trim();if(!text)return;input.value="";
+  try{const d=await api("/api/messages",{method:"POST",body:JSON.stringify({channel:current,text})});const empty=$("#msgs").querySelector(".muted");if(empty)empty.remove();$("#msgs").insertAdjacentHTML("beforeend",messageHTML(d.message));$("#msgs").scrollTop=$("#msgs").scrollHeight}catch(err){toast(err.message)}
+};
+$("#sideScroll").addEventListener("click",async e=>{
+  const t=e.target.closest("[data-channel],[data-dm],[data-group],[data-accept]");if(!t)return;
+  if(t.dataset.channel)current=t.dataset.channel;if(t.dataset.dm)current="dm:"+t.dataset.dm;if(t.dataset.group)current="group:"+t.dataset.group;
+  if(t.dataset.accept){try{await api("/api/friends/accept",{method:"POST",body:JSON.stringify({userId:t.dataset.userid})});const b=await api("/api/bootstrap");friends=b.friends;requests=b.requests;renderSide()}catch(err){toast(err.message)}}
+  renderSide();await loadMessages();
+});
+$("#sideScroll").addEventListener("submit",async e=>{
+  if(e.target.id!=="addFriend")return;e.preventDefault();const username=e.target.querySelector("input").value.trim();
+  try{await api("/api/friends/request",{method:"POST",body:JSON.stringify({username})});toast("Friend request sent");e.target.reset()}catch(err){toast(err.message)}
+});
+if ($("#newGroup")) $("#newGroup").onclick=()=>{
+  modal(`<div class="dialog"><h2>Create a group</h2><label>Group name</label><input id="groupName" maxlength="40" placeholder="The crew"><label>Members (usernames, comma separated)</label><input id="groupMembers" placeholder="Alex, Sam"><div class="row"><button class="btn primary" id="makeGroup">Create group</button><button class="btn" id="cancel">Cancel</button></div></div>`);
+  $("#cancel").onclick=closeModal;
+  $("#makeGroup").onclick=async()=>{try{const name=$("#groupName").value,members=$("#groupMembers").value.split(",").map(x=>x.trim()).filter(Boolean);const d=await api("/api/groups",{method:"POST",body:JSON.stringify({name,members})});closeModal();const b=await api("/api/bootstrap");groups=b.groups;current="group:"+d.group.id;renderSide();loadMessages()}catch(err){toast(err.message)}};
+};
+$("#themeOpen").onclick=openThemes;
+function openProfile(){
+  modal(`<div class="dialog"><h2>Your profile</h2><div class="banner" style="background:${esc(me.banner)}"></div><label>About me</label><textarea id="bio" maxlength="160">${esc(me.bio)}</textarea><label>Accent colour</label><input id="avatarColor" type="color" value="${me.avatarColor}"><label>Profile banner gradient</label><input id="profileBanner" value="${esc(me.banner)}"><div class="row"><button class="btn primary" id="saveProfile">Save</button><button class="btn" id="cancel">Cancel</button></div>${me.isAdmin?'<div class="row"><button class="btn" id="adminBtn">Open admin panel</button></div>':""}</div>`);
+  $("#cancel").onclick=closeModal;
+  $("#saveProfile").onclick=async()=>{try{const d=await api("/api/profile",{method:"PATCH",body:JSON.stringify({bio:$("#bio").value,avatarColor:$("#avatarColor").value,banner:$("#profileBanner").value})});me={...me,...d.user};closeModal();renderSide()}catch(err){toast(err.message)}};
+  if($("#adminBtn"))$("#adminBtn").onclick=adminPanel;
+}
+async function logout(){leaveVoice();await api("/api/logout",{method:"POST"});me=null;authView("login")}
+$("#callBtn").onclick=()=>voiceRoom?leaveVoice():joinVoice(current.startsWith("group:")?"groupvoice:"+current.slice(6):"voice:"+current);
+$("#leaveVoice").onclick=leaveVoice;
+async function joinVoice(room){
+  if(!navigator.mediaDevices?.getUserMedia)return toast("Microphone needs localhost or HTTPS");
+  try{localStream=await navigator.mediaDevices.getUserMedia({audio:true});voiceRoom=room;ws.send(JSON.stringify({type:"voiceJoin",room}));$("#voicebar").style.display="flex";$("#callBtn").textContent="Leave voice";toast("Joined voice room")}catch(e){toast("Microphone permission denied or unavailable")}
+}
+function leaveVoice(){if(!voiceRoom)return;ws?.send(JSON.stringify({type:"voiceLeave"}));Object.keys(pcs).forEach(closePeer);localStream?.getTracks().forEach(t=>t.stop());localStream=null;voiceRoom=null;$("#voicebar").style.display="none";$("#callBtn").textContent="Join voice"}
+async function makePeer(uid,offer){
+  if(pcs[uid]||!localStream)return;const pc=pcs[uid]=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+  localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));pc.onicecandidate=e=>{if(e.candidate)ws.send(JSON.stringify({type:"signal",to:uid,data:{candidate:e.candidate}}))};
+  pc.ontrack=e=>{let a=remoteAudio[uid]||document.createElement("audio");remoteAudio[uid]=a;a.autoplay=true;a.srcObject=e.streams[0];document.body.appendChild(a)};
+  if(offer){const o=await pc.createOffer();await pc.setLocalDescription(o);ws.send(JSON.stringify({type:"signal",to:uid,data:{description:pc.localDescription}}))}
+}
+async function handleSignal(uid,data){
+  if(data.description?.type==="offer"&&!pcs[uid])await makePeer(uid,false);const pc=pcs[uid];if(!pc)return;
+  if(data.description){await pc.setRemoteDescription(data.description);if(data.description.type==="offer"){const a=await pc.createAnswer();await pc.setLocalDescription(a);ws.send(JSON.stringify({type:"signal",to:uid,data:{description:pc.localDescription}}))}}
+  if(data.candidate)try{await pc.addIceCandidate(data.candidate)}catch{}
+}
+function closePeer(uid){pcs[uid]?.close();delete pcs[uid];remoteAudio[uid]?.remove();delete remoteAudio[uid]}
+async function adminPanel(){
+  try{const d=await api("/api/admin");modal(`<div class="dialog"><h2>Admin panel</h2><p class="small">Users: ${d.users.length} · Groups: ${d.groups.length} · Messages: ${d.messageCount}</p><div>${d.users.map(u=>`<div class="adminrow"><span>${esc(u.username)} ${u.isAdmin?"(admin)":""}</span>${u.isAdmin?"":`<button class="btn" data-ban="${u.id}" data-banned="${u.banned}">${u.banned?"Unban":"Ban"}</button>`}</div>`).join("")}</div><div class="row"><button class="btn" id="adminClose">Close</button></div></div>`);
+    $("#adminClose").onclick=closeModal;
+    document.querySelectorAll("[data-ban]").forEach(b=>b.onclick=async()=>{try{await api("/api/admin/ban",{method:"POST",body:JSON.stringify({userId:b.dataset.ban,banned:b.dataset.banned!=="true"})});adminPanel()}catch(e){toast(e.message)}});
+  }catch(e){toast(e.message)}
+}
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+boot().catch(e=>{console.error(e);authView("login")});
+</script>
+</body>
+</html>
+
+
